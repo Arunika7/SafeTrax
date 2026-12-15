@@ -1,0 +1,77 @@
+# Python environments, caches & packaging
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.coverage
+htmlcov/
+.ipynb_checkpoints/
+build/
+dist/
+
+# Secrets & environment variables
+.env
+.env.*
+kaggle.json
+*secret*.json
+
+# Large datasets, archives & feature caches (keep raw/heavy data off GitHub)
+data/raw/
+data/interim/
+data/processed/
+data/cache/
+data/uploads/
+data/**/*.csv
+data/**/*.npy
+data/**/*.npz
+data/**/*.parquet
+*.zip
+*.tar
+*.tar.gz
+*.rar
+*.7z
+*.npy
+*.npz
+*.pkl
+*.pickle
+*.h5
+
+# Model weights, scalers, training runs & SQLite databases
+models/
+runs/
+wandb/
+*.pt
+*.pth
+*.onnx
+*.joblib
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+
+# Runtime uploads, experiment outputs & logs
+backend/uploads/
+backend/static/uploads/
+results/
+*.log
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.env*
+
+# OS & IDE metadata
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+
+# Local reference/context exports
+context/
+diagrams_reference/
+diagrams_minimal_edits/

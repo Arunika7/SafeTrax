@@ -1,0 +1,39 @@
+# Central paths and model configuration for SafeTrax
+
+project:
+  name: SafeTrax
+  seed: 42
+  classes:
+    - pothole
+    - road_crack
+    - waterlogging
+
+paths:
+  raw_rdd2022: data/raw/rdd2022
+  raw_roadway_flooding: data/raw/roadway_flooding
+  raw_mapillary_tier_b: data/raw/mapillary_tier_b
+  interim_dir: data/interim
+  yolo_pilot_dir: data/processed/yolo_pilot
+  yolo_full_dir: data/processed/yolo_full
+  multimodal_dir: data/processed/multimodal
+  geospatial_dir: data/geospatial
+  metadata_dir: data/metadata
+  yolo_weights: models/yolo/best.pt
+  attention_weights: models/fusion/attention_best.pt
+  ensemble_bundle: models/fusion/ensemble_bundle.joblib
+  feature_scalers: models/scalers/feature_scalers.joblib
+  database: data/safetrax.db
+  results_dir: results
+
+inference:
+  yolo_pretrained: models/yolo/yolo11s.pt
+  img_size: 640
+  conf_threshold: 0.25
+  iou_threshold: 0.45
+  active_fusion_model: feature_attention  # Updated after Stage 7 ablation comparison
+
+weather:
+  forecast_url: https://api.open-meteo.com/v1/forecast
+  archive_url: https://archive-api.open-meteo.com/v1/archive
+  elevation_url: https://api.open-meteo.com/v1/elevation
+  timeout_seconds: 10
